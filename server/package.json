@@ -1,0 +1,34 @@
+{
+  "name": "sprout-task-manager-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "REST API for the Sprout Task Management Application.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node src/scripts/initDb.js",
+    "db:seed": "node src/scripts/initDb.js --seed",
+    "test": "cross-env NODE_ENV=test mocha \"test/**/*.test.js\"",
+    "test:unit": "cross-env NODE_ENV=test mocha \"test/unit/**/*.test.js\"",
+    "test:integration": "cross-env NODE_ENV=test mocha \"test/integration/**/*.test.js\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "chai": "^5.2.0",
+    "cross-env": "^7.0.3",
+    "mocha": "^11.1.0",
+    "supertest": "^7.1.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

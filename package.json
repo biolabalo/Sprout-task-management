@@ -1,0 +1,20 @@
+{
+  "name": "sprout-task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Task Management Application built with React, Node.js, Express, PostgreSQL, and Mocha.",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "db:setup": "npm --prefix server run db:setup",
+    "db:seed": "npm --prefix server run db:seed",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "test:unit": "npm --prefix server run test:unit",
+    "test:integration": "npm --prefix server run test:integration"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

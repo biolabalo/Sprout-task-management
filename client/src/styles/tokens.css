@@ -1,0 +1,232 @@
+/* Design tokens & adaptive light/dark color-scheme configuration */
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Raw light & dark color palette tokens */
+  --bg-page-light: #f6f5f3;
+  --bg-page-dark: #111317;
+
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #191d24;
+
+  --bg-subtle-light: #f0eeea;
+  --bg-subtle-dark: #222832;
+
+  --text-primary-light: #171a1f;
+  --text-primary-dark: #f2f4f8;
+
+  --text-secondary-light: #4f5866;
+  --text-secondary-dark: #aeb7c4;
+
+  --text-muted-light: #5c6573;
+  --text-muted-dark: #9ba5b4;
+
+  --border-subtle-light: #dcd8d0;
+  --border-subtle-dark: #2f3745;
+
+  --border-input-light: #71767f;
+  --border-input-dark: #7a8596;
+
+  /* Brand accent (Sprout coral-vermilion, WCAG AA verified on surfaces) */
+  --brand-light: #c93b1a;
+  --brand-dark: #ff7a59;
+  --brand-hover-light: #a82e12;
+  --brand-hover-dark: #ff9478;
+  --brand-on-light: #ffffff;
+  --brand-on-dark: #140a07;
+  --brand-soft-light: #fdf0ec;
+  --brand-soft-dark: #331c17;
+
+  /* Semantic status tokens (all text/bg pairs >= 4.5:1 contrast) */
+  --status-pending-bg-light: #fef3dc;
+  --status-pending-bg-dark: #382a10;
+  --status-pending-text-light: #7c4a03;
+  --status-pending-text-dark: #f7c96e;
+  --status-pending-border-light: #e5b769;
+  --status-pending-border-dark: #755823;
+
+  --status-progress-bg-light: #e4f0fe;
+  --status-progress-bg-dark: #132a47;
+  --status-progress-text-light: #0f4c92;
+  --status-progress-text-dark: #8bc2ff;
+  --status-progress-border-light: #8db9ec;
+  --status-progress-border-dark: #2c5b91;
+
+  --status-completed-bg-light: #e3f5ea;
+  --status-completed-bg-dark: #123322;
+  --status-completed-text-light: #145a32;
+  --status-completed-text-dark: #7ee0a8;
+  --status-completed-border-light: #7cc59a;
+  --status-completed-border-dark: #286e48;
+
+  /* Error & success tokens */
+  --error-bg-light: #fcebec;
+  --error-bg-dark: #3c1619;
+  --error-text-light: #a61b21;
+  --error-text-dark: #ff9aa0;
+  --error-border-light: #d93840;
+  --error-border-dark: #e66b72;
+
+  --success-border-light: #1e7a45;
+  --success-border-dark: #58c987;
+
+  /* Focus ring (high contrast >= 3:1) */
+  --focus-ring-light: #0b57d0;
+  --focus-ring-dark: #7ab8ff;
+
+  /* Shadows */
+  --shadow-sm-light: 0 1px 2px rgb(17 20 25 / 0.06);
+  --shadow-sm-dark: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md-light: 0 8px 24px rgb(17 20 25 / 0.08);
+  --shadow-md-dark: 0 8px 24px rgb(0 0 0 / 0.45);
+
+  /* Scrollbar tokens */
+  --scrollbar-track-light: #ece9e3;
+  --scrollbar-track-dark: #191d24;
+  --scrollbar-thumb-light: #6d737d;
+  --scrollbar-thumb-dark: #7d8796;
+
+  /* Active theme defaults (light) */
+  --bg-page: var(--bg-page-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-input: var(--border-input-light);
+  --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-on: var(--brand-on-light);
+  --brand-soft: var(--brand-soft-light);
+
+  --status-pending-bg: var(--status-pending-bg-light);
+  --status-pending-text: var(--status-pending-text-light);
+  --status-pending-border: var(--status-pending-border-light);
+
+  --status-progress-bg: var(--status-progress-bg-light);
+  --status-progress-text: var(--status-progress-text-light);
+  --status-progress-border: var(--status-progress-border-light);
+
+  --status-completed-bg: var(--status-completed-bg-light);
+  --status-completed-text: var(--status-completed-text-light);
+  --status-completed-border: var(--status-completed-border-light);
+
+  --error-bg: var(--error-bg-light);
+  --error-text: var(--error-text-light);
+  --error-border: var(--error-border-light);
+  --success-border: var(--success-border-light);
+  --focus-ring: var(--focus-ring-light);
+
+  --shadow-sm: var(--shadow-sm-light);
+  --shadow-md: var(--shadow-md-light);
+
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  /* Radii & spacing */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-pill: 9999px;
+
+  /* Adapt native UI (scrollbars, form controls, canvas) to system preference */
+  color-scheme: light dark;
+  accent-color: var(--brand);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-gutter: stable;
+}
+
+/* Fallback for browsers supporting prefers-color-scheme without light-dark() */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: var(--bg-page-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-input: var(--border-input-dark);
+    --brand: var(--brand-dark);
+    --brand-hover: var(--brand-hover-dark);
+    --brand-on: var(--brand-on-dark);
+    --brand-soft: var(--brand-soft-dark);
+
+    --status-pending-bg: var(--status-pending-bg-dark);
+    --status-pending-text: var(--status-pending-text-dark);
+    --status-pending-border: var(--status-pending-border-dark);
+
+    --status-progress-bg: var(--status-progress-bg-dark);
+    --status-progress-text: var(--status-progress-text-dark);
+    --status-progress-border: var(--status-progress-border-dark);
+
+    --status-completed-bg: var(--status-completed-bg-dark);
+    --status-completed-text: var(--status-completed-text-dark);
+    --status-completed-border: var(--status-completed-border-dark);
+
+    --error-bg: var(--error-bg-dark);
+    --error-text: var(--error-text-dark);
+    --error-border: var(--error-border-dark);
+    --success-border: var(--success-border-dark);
+    --focus-ring: var(--focus-ring-dark);
+
+    --shadow-sm: var(--shadow-sm-dark);
+    --shadow-md: var(--shadow-md-dark);
+
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+/* Progressive enhancement with CSS light-dark() */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-input: light-dark(var(--border-input-light), var(--border-input-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+    --brand-on: light-dark(var(--brand-on-light), var(--brand-on-dark));
+    --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+
+    --status-pending-bg: light-dark(var(--status-pending-bg-light), var(--status-pending-bg-dark));
+    --status-pending-text: light-dark(var(--status-pending-text-light), var(--status-pending-text-dark));
+    --status-pending-border: light-dark(var(--status-pending-border-light), var(--status-pending-border-dark));
+
+    --status-progress-bg: light-dark(var(--status-progress-bg-light), var(--status-progress-bg-dark));
+    --status-progress-text: light-dark(var(--status-progress-text-light), var(--status-progress-text-dark));
+    --status-progress-border: light-dark(var(--status-progress-border-light), var(--status-progress-border-dark));
+
+    --status-completed-bg: light-dark(var(--status-completed-bg-light), var(--status-completed-bg-dark));
+    --status-completed-text: light-dark(var(--status-completed-text-light), var(--status-completed-text-dark));
+    --status-completed-border: light-dark(var(--status-completed-border-light), var(--status-completed-border-dark));
+
+    --error-bg: light-dark(var(--error-bg-light), var(--error-bg-dark));
+    --error-text: light-dark(var(--error-text-light), var(--error-text-dark));
+    --error-border: light-dark(var(--error-border-light), var(--error-border-dark));
+    --success-border: light-dark(var(--success-border-light), var(--success-border-dark));
+    --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
+
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+}
+
+/* Windows High Contrast / Forced Colors Mode support */
+@media (forced-colors: active) {
+  :root {
+    --border-subtle: CanvasText;
+    --border-input: ButtonText;
+    --focus-ring: Highlight;
+  }
+}
