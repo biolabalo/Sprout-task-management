@@ -36,6 +36,7 @@ export function loadEnv() {
     nodeEnv,
     isProduction: nodeEnv === 'production',
     isTest,
+    serveClient: process.env.SERVE_CLIENT === 'true',
     port: parsePort(process.env.PORT, 4000),
     corsOrigins: parseCorsOrigins(process.env.CORS_ORIGIN),
     db: {

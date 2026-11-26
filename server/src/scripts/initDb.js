@@ -14,11 +14,29 @@ async function runSqlFile(pool, fileName) {
   console.log(`Applied ${fileName} successfully.`);
 }
 
+async function waitForDatabase(pool, maxAttempts = 8, delayMs = 2000) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      await pool.query('SELECT 1');
+      return;
+    } catch (error) {
+      if (attempt === maxAttempts) {
+        throw error;
+      }
+      console.log(
+        `Waiting for PostgreSQL (attempt ${attempt}/${maxAttempts}): ${error.message}`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
 async function main() {
   const shouldSeed = process.argv.includes('--seed');
   const pool = getPool();
 
   try {
+    await waitForDatabase(pool);
     await runSqlFile(pool, 'schema.sql');
     if (shouldSeed) {
       await runSqlFile(pool, 'seed.sql');

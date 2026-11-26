@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
@@ -10,6 +13,10 @@ import { createTaskRepository } from './repositories/taskRepository.js';
 import { createApiRouter } from './routes/index.js';
 import { createTaskService } from './services/taskService.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const DEFAULT_CLIENT_DIST = path.resolve(__dirname, '../../client/dist');
+
 export function createApp(options = {}) {
   const db = options.db ?? { query };
   const taskRepository = options.taskRepository ?? createTaskRepository(db);
@@ -17,6 +24,8 @@ export function createApp(options = {}) {
   const taskController = createTaskController(taskService);
   const checkDbHealth = options.checkDbHealth ?? checkDatabaseHealth;
   const corsOrigins = options.corsOrigins ?? env.corsOrigins;
+  const serveClient = options.serveClient ?? env.serveClient;
+  const clientDistDir = options.clientDistDir ?? DEFAULT_CLIENT_DIST;
 
   const app = express();
 
@@ -43,6 +52,14 @@ export function createApp(options = {}) {
   app.use(express.json({ limit: '16kb' }));
 
   app.use('/api', createApiRouter({ taskController, checkDbHealth }));
+  app.use('/api', notFoundHandler);
+
+  if (serveClient && fs.existsSync(path.join(clientDistDir, 'index.html'))) {
+    app.use(express.static(clientDistDir));
+    app.get('/{*splat}', (_req, res) => {
+      res.sendFile(path.join(clientDistDir, 'index.html'));
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);
